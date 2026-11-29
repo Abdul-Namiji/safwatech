@@ -74,14 +74,156 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');i
 /* clear field errors while typing; follow system theme until a choice is saved */
 $('#fm').addEventListener('input',e=>{if(e.target.hasAttribute('aria-invalid')){e.target.removeAttribute('aria-invalid');const r=$('#e-'+e.target.id);if(r)r.textContent=''}});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{try{if(localStorage.getItem('safwa-theme'))return}catch(x){}delete R.dataset.theme});
-/* form */
-const F=$('#fm'),ENDPOINT='';
-/* set to your form service URL when ready */
-function chk(id,msg,test) {
-    const el=$('#'+id),er=$('#e-'+id),bad=!test(el.value.trim());
-    el.setAttribute('aria-invalid',bad);
-    er.textContent=bad?msg:'';
-    if(bad)el.setAttribute('aria-describedby','e-'+id);
-    return!bad
+
+
+/* =========================================
+   SAFWA CONTACT FORM
+   Direct email delivery through FormSubmit
+========================================= */
+
+const F = $('#fm');
+const status = $('#ok');
+const sendButton = F.querySelector('button[type="submit"]');
+
+/* Validate individual fields */
+function validateField(id, message, test) {
+    const field = $('#' + id);
+    const error = $('#e-' + id);
+
+    const valid = test(field.value.trim());
+
+    field.setAttribute('aria-invalid', String(!valid));
+    error.textContent = valid ? '' : message;
+
+    if (valid) {
+        field.removeAttribute('aria-describedby');
+    } else {
+        field.setAttribute('aria-describedby', error.id);
+    }
+
+    return valid;
 }
-F.addEventListener('submit',async ev=>{ev.preventDefault();const ok=[chk('n','Enter your name.',v=>v.length>1),chk('e','Enter a valid email address.',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)),chk('m','Write a short message (at least 10 characters).',v=>v.length>=10)]; if(ok.includes(false)){F.querySelector('[aria-invalid=true]').focus();return} const o=$('#ok');if(!ENDPOINT){o.textContent='Your details are valid, but this form is not connected to an inbox yet. Please contact us by email once the address is published.';return} try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#n').value,email:$('#e').value,org:$('#o').value,topic:$('#t').value,message:$('#m').value})});if(!r.ok)throw 0;o.textContent='Thank you. We will reply soon.';F.reset()}catch(e){o.textContent='Sending failed. Please try again shortly.'}});
+
+/* Handle form submission */
+F.addEventListener('submit', async function (event) {
+
+    event.preventDefault();
+
+    // Validate all required fields.
+    const valid = [
+        validateField(
+            'n',
+            'Please enter your full name.',
+            value => value.length > 1
+        ),
+
+        validateField(
+            'e',
+            'Please enter a valid email address.',
+            value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+        ),
+
+        validateField(
+            'm',
+            'Please enter a message of at least 10 characters.',
+            value => value.length >= 10
+        )
+    ];
+
+    if (valid.includes(false)) {
+        F.querySelector('[aria-invalid="true"]').focus();
+        return;
+    }
+
+    // Collect visitor information.
+    const name = $('#n').value.trim();
+    const email = $('#e').value.trim();
+    const organisation = $('#o').value.trim() || 'Not provided';
+    const topic = $('#t').value;
+    const message = $('#m').value.trim();
+
+    // Prepare the email content.
+    const subject = `New SAFWA Enquiry: ${topic}`;
+
+    const emailData = {
+
+        name: name,
+
+        email: email,
+
+        _replyto: email,
+
+        organisation: organisation,
+
+        topic: topic,
+
+        message: message,
+
+        _subject: subject
+
+    };
+
+    // Show sending status.
+    const originalText = sendButton.textContent;
+
+    sendButton.disabled = true;
+    sendButton.textContent = 'Sending enquiry...';
+
+    status.textContent = 'Please wait. Your enquiry is being sent...';
+
+    try {
+
+        // Send the enquiry to SAFWA's email address.
+        const response = await fetch(
+            'https://formsubmit.co/ajax/safwatech026@gmail.com',
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+
+                body: JSON.stringify(emailData)
+            }
+        );
+
+        const result = await response.json();
+
+        // Check the actual response.
+        if (
+            !response.ok ||
+            (result.success !== true && result.success !== 'true')
+        ) {
+            throw new Error(
+                result.message || 'The email service could not accept your enquiry.'
+            );
+        }
+
+        // Successful submission.
+        status.textContent =
+            'Thank you! Your enquiry has been submitted successfully. SAFWA will get back to you.';
+
+        status.style.color = 'green';
+
+        F.reset();
+
+    } catch (error) {
+
+        console.error('SAFWA contact form error:', error);
+
+        status.textContent =
+            'Sorry, your enquiry could not be sent. ' +
+            error.message +
+            ' Please try again or email safwatech026@gmail.com directly.';
+
+        status.style.color = '#dc2626';
+
+    } finally {
+
+        sendButton.disabled = false;
+        sendButton.textContent = originalText;
+
+    }
+
+});
