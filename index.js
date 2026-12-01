@@ -227,3 +227,360 @@ F.addEventListener('submit', async function (event) {
     }
 
 });
+
+
+/* =========================================
+   SAFWA PROJECT CASE STUDY SYSTEM
+   Portfolio-style project navigation
+========================================= */
+
+const SAFWA_PROJECTS = {
+
+    "el-jameel": {
+        title: "EL-JAMEEL",
+
+        category: "E-commerce & Web Development",
+
+        status: "Completed",
+
+        summary:
+            "An e-commerce platform developed for an assorted textiles business, providing an online storefront for product discovery and shopping.",
+
+        image: "assets/el-jameel-screenshot.webp",
+
+        problem:
+            "An assorted textiles business needed an online presence and a digital storefront where customers could explore products and interact with the business online.",
+
+        solution:
+            "A full-stack e-commerce website covering product browsing, category organisation, online shopping, customer interactions and administrative product management. The frontend was integrated with the backend.",
+
+        features: [
+            "Product catalogue and listings",
+            "Category-based browsing and product search",
+            "Customer registration with email verification",
+            "Login, account management and password reset",
+            "Shopping cart and favourites",
+            "Order-related functionality",
+            "Admin product management and image uploads",
+            "Product view tracking and analytics",
+            "Responsive interface for different screen sizes"
+        ],
+
+        technologies: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "REST API"
+        ],
+
+        challenges: [
+            "Limited funding and development resources.",
+            "Integrating the frontend, backend, database and authentication.",
+            "Building product and customer management functionality."
+        ],
+
+        learned: [
+            "PostgreSQL database design and integration",
+            "Connecting frontend interfaces to backend APIs",
+            "Backend development with Node.js and Express",
+            "Authentication and session management",
+            "Structuring an e-commerce application",
+            "Debugging and integrating software components"
+        ],
+
+        demo: "https://eljameel.onrender.com",
+
+        repository: "https://github.com/Abdul-Namiji/eljameel"
+    },
+
+
+    "safwa-locator": {
+        title: "SAFWA LOCATOR",
+
+        category: "Mobile Application & Personal Safety",
+
+        status: "Under active development",
+
+        summary:
+            "A personal safety and location-sharing mobile application designed to help people stay connected with trusted individuals.",
+
+        image: "assets/safwa-locator-screenshot.webp",
+
+        problem:
+            "People need reliable ways to stay connected with trusted individuals, coordinate with groups and access safety-related features in everyday situations.",
+
+        solution:
+            "SAFWA LOCATOR is being developed as a mobile application with location-sharing, group functionality and emergency features such as SOS.",
+
+        features: [
+            "User authentication and login",
+            "Main application interface and user dashboard",
+            "SOS emergency feature",
+            "Group creation and group functionality",
+            "Group location sharing",
+            "Location-related backend integration"
+        ],
+
+        technologies: [
+            "React Native",
+            "Expo",
+            "TypeScript",
+            "JavaScript",
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "REST API",
+            "Location and device integrations"
+        ],
+
+        challenges: [
+            "Funding and access to development resources",
+            "Device permissions and location-service integration",
+            "Backend and frontend connectivity",
+            "Authentication and session reliability",
+            "Building dependable location sharing",
+            "Testing safety-related functionality responsibly"
+        ],
+
+        learned: [
+            "TypeScript and React Native",
+            "Mobile application architecture",
+            "Backend integration and API communication",
+            "Authentication implementation",
+            "Location-based application development",
+            "Debugging across mobile and backend environments"
+        ],
+
+        progress:
+            "Development is ongoing. Backend integration, device permissions, testing and reliability improvements are still being worked on.",
+
+        demo: "",
+        repository: ""
+    }
+
+};
+
+
+/* ---------- HTML escaping ---------- */
+
+function safwaEscape(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
+
+}
+
+
+/* ---------- Render project details ---------- */
+
+function safwaRenderProject(project) {
+
+    const container = document.getElementById(
+        "project-detail-content"
+    );
+
+    if (!container) return;
+
+    const makeList = items => `
+        <ul>
+            ${items.map(item => `
+                <li>${safwaEscape(item)}</li>
+            `).join("")}
+        </ul>
+    `;
+
+    const makeTags = items => `
+        <div class="project-case-tags">
+            ${items.map(item => `
+                <span>${safwaEscape(item)}</span>
+            `).join("")}
+        </div>
+    `;
+
+    const demo = project.demo
+        ? `
+            <a class="btn p"
+               href="${safwaEscape(project.demo)}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit live project ↗
+            </a>
+        `
+        : "";
+
+    const repository = project.repository
+        ? `
+            <a class="btn"
+               href="${safwaEscape(project.repository)}"
+               target="_blank"
+               rel="noopener noreferrer">
+                View source code ↗
+            </a>
+        `
+        : "";
+
+    const progress = project.progress
+        ? `
+            <article class="project-case-block">
+                <h2>Development Progress</h2>
+                <p>${safwaEscape(project.progress)}</p>
+            </article>
+        `
+        : "";
+
+    container.innerHTML = `
+
+        <div class="project-case">
+
+            <div class="project-case-hero">
+
+                <img
+                    class="project-case-image"
+                    src="${safwaEscape(project.image)}"
+                    alt="${safwaEscape(project.title)} project screenshot"
+                >
+
+                <div class="project-case-copy">
+
+                    <div class="project-case-category">
+                        ${safwaEscape(project.category)}
+                    </div>
+
+                    <h1>
+                        ${safwaEscape(project.title)}
+                    </h1>
+
+                    <p class="project-case-summary">
+                        ${safwaEscape(project.summary)}
+                    </p>
+
+                    <span class="project-case-status">
+                        ${safwaEscape(project.status)}
+                    </span>
+
+                    <div class="project-case-actions">
+                        ${demo}
+                        ${repository}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="project-case-grid">
+
+                <article class="project-case-block">
+                    <h2>Project Overview</h2>
+                    <p>${safwaEscape(project.summary)}</p>
+                </article>
+
+                <article class="project-case-block">
+                    <h2>The Challenge</h2>
+                    <p>${safwaEscape(project.problem)}</p>
+                </article>
+
+                <article class="project-case-block">
+                    <h2>Our Solution</h2>
+                    <p>${safwaEscape(project.solution)}</p>
+                </article>
+
+                <article class="project-case-block">
+                    <h2>Key Features</h2>
+                    ${makeList(project.features)}
+                </article>
+
+                <article class="project-case-block">
+                    <h2>Technologies Used</h2>
+                    ${makeTags(project.technologies)}
+                </article>
+
+                <article class="project-case-block">
+                    <h2>Challenges Encountered</h2>
+                    ${makeList(project.challenges)}
+                </article>
+
+                <article class="project-case-block">
+                    <h2>What We Learned</h2>
+                    ${makeList(project.learned)}
+                </article>
+
+                ${progress}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ---------- Project navigation ---------- */
+
+const SAFWA_ORIGINAL_TITLE = document.title;
+
+function safwaHandleProjectNavigation() {
+
+    const hash = decodeURIComponent(
+        window.location.hash.slice(1)
+    );
+
+    const projectId = hash.startsWith("project-")
+        ? hash.substring("project-".length)
+        : "";
+
+    const project = SAFWA_PROJECTS[projectId];
+
+    const detailPage = document.getElementById(
+        "project-detail"
+    );
+
+    if (!detailPage) return;
+
+    if (project) {
+
+        document.body.classList.add("project-open");
+
+        detailPage.hidden = false;
+
+        safwaRenderProject(project);
+
+        document.title =
+            project.title +
+            " | SAFWA Technology & Digital Holdings";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+        return;
+
+    }
+
+    // Return to the main website.
+    document.body.classList.remove("project-open");
+
+    detailPage.hidden = true;
+
+    document.title = SAFWA_ORIGINAL_TITLE;
+
+}
+
+// Support browser back and forward navigation.
+window.addEventListener(
+    "hashchange",
+    safwaHandleProjectNavigation
+);
+
+// Support direct links and page refresh.
+safwaHandleProjectNavigation();

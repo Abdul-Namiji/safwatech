@@ -1505,3 +1505,160 @@ form {
         min-height: 0;
     }
 }
+
+
+/* =====================================
+   SAFWA PROJECT CASE STUDY PAGES
+===================================== */
+
+#project-detail {
+    min-height: 80vh;
+    padding: 110px 0 80px;
+}
+
+body.project-open main > section:not(#project-detail) {
+    display: none !important;
+}
+
+body.project-open #project-detail {
+    display: block;
+}
+
+.project-back {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: var(--g);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.project-back:hover {
+    text-decoration: underline;
+}
+
+.project-case {
+    display: grid;
+    gap: 35px;
+}
+
+.project-case-hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.project-case-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid var(--bd);
+    background: var(--bg2);
+}
+
+.project-case-copy h1 {
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    margin: 12px 0;
+}
+
+.project-case-category {
+    color: var(--g);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .78rem;
+}
+
+.project-case-summary {
+    color: var(--mut);
+    line-height: 1.8;
+}
+
+.project-case-status {
+    display: inline-block;
+    border: 1px solid var(--bd);
+    border-radius: 30px;
+    padding: 7px 14px;
+    margin: 15px 0;
+    font-size: .85rem;
+}
+
+.project-case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.project-case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-case-block {
+    padding: 25px;
+    border: 1px solid var(--bd);
+    border-radius: 20px;
+    background: var(--bg2);
+}
+
+.project-case-block h2 {
+    font-size: 1.2rem;
+    margin: 0 0 14px;
+}
+
+.project-case-block p,
+.project-case-block li {
+    color: var(--mut);
+    line-height: 1.8;
+}
+
+.project-case-block ul {
+    padding-left: 20px;
+}
+
+.project-case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.project-case-tags span {
+    padding: 8px 13px;
+    border: 1px solid var(--bd);
+    border-radius: 30px;
+    font-size: .85rem;
+}
+
+.project-case-note {
+    color: var(--mut);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+
+    .project-case-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .project-case-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #project-detail {
+        padding-top: 85px;
+    }
+
+    .project-case-image {
+        border-radius: 18px;
+    }
+
+    .project-case-block {
+        padding: 20px;
+    }
+
+}
